@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "author": "Warehouse Robot Lab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 120,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -90,
+      "left": 45,
+      "attrs": { "distance": "100" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_left",
+      "top": 380,
+      "left": 20,
+      "attrs": { "bounce": "0", "value": "1" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_right",
+      "top": 380,
+      "left": 190,
+      "attrs": { "bounce": "0", "value": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_left",
+      "top": 40,
+      "left": -110,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_left",
+      "top": -40,
+      "left": -95,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_right",
+      "top": 40,
+      "left": 320,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_right",
+      "top": -40,
+      "left": 335,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    [ "ultrasonic:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "ultrasonic:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "ultrasonic:TRIG", "uno:9", "orange", [ "v0" ] ],
+    [ "ultrasonic:ECHO", "uno:10", "yellow", [ "v0" ] ],
+
+    [ "sw_left:1", "uno:GND.2", "black", [ "v0" ] ],
+    [ "sw_left:2", "uno:2", "blue", [ "v0" ] ],
+    [ "sw_left:3", "uno:5V", "red", [ "v0" ] ],
+
+    [ "sw_right:1", "uno:GND.3", "black", [ "v0" ] ],
+    [ "sw_right:2", "uno:3", "purple", [ "v0" ] ],
+    [ "sw_right:3", "uno:5V", "red", [ "v0" ] ],
+
+    [ "uno:5", "r_left:1", "green", [ "v0" ] ],
+    [ "r_left:2", "led_left:A", "green", [ "v0" ] ],
+    [ "led_left:C", "uno:GND.1", "black", [ "v0" ] ],
+
+    [ "uno:6", "r_right:1", "cyan", [ "v0" ] ],
+    [ "r_right:2", "led_right:A", "cyan", [ "v0" ] ],
+    [ "led_right:C", "uno:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

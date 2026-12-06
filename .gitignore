@@ -1,0 +1,15 @@
+# PlatformIO build output
+.pio/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Compiled C++ test binaries
+*.exe
+*.out
+*.o
+
+# OS files
+.DS_Store
+Thumbs.db
